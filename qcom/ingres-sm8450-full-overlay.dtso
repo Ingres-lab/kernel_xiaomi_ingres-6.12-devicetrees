@@ -124,6 +124,19 @@
  * is preserved, the first DMA domains reuse the splash context bank under the
  * live scanout, and the SoC hangs silently in first-stage init (rd5).
  */
+/*
+ * Inline crypto: ufs-qcom finds ICE through of_qcom_ice_get(), which wants a reg
+ * range named "ice" (the base names it ufs_ice/ufs_ice_hwkm, so ICE was never
+ * attached). HWKM sits at ICE + 0x8000, so one 0x11000 range covers both, as on
+ * 6.6. Without it vold's wrapped metadata key hit blk-crypto-fallback and
+ * crashed in __blk_crypto_evict_key (rd12).
+ */
+&ufshc_mem {
+	reg = <0x1d84000 0x3000>, <0x1d88000 0x11000>;
+	reg-names = "ufs_mem", "ice";
+	qcom,ice-use-hwkm;
+};
+
 &apps_smmu {
 	qcom,handoff-smrs = <0x2800 0x402>;
 };
