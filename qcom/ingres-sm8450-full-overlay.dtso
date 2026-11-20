@@ -137,6 +137,16 @@
 	qcom,ice-use-hwkm;
 };
 
+/*
+ * The 6.12 sps driver gave "qcom,msm-sps-4k" a newer register map (pipe
+ * registers at 0xC000); waipio's BAMs use the 6.6 4K map (pipes at 0x13000),
+ * now selected by "qcom,msm-sps-v1_7-4k". With the wrong map qcedev's BAM pipe
+ * read hit a nonexistent register: synchronous external abort (rd11, rd13).
+ */
+&{/soc/qcom,sps} {
+	compatible = "qcom,msm-sps-v1_7-4k";
+};
+
 &apps_smmu {
 	qcom,handoff-smrs = <0x2800 0x402>;
 };
