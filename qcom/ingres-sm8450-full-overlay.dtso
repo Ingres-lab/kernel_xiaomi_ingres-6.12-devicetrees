@@ -82,6 +82,17 @@
 	status = "disabled";
 };
 
+/*
+ * Keep the bootloader's display splash stream (MDP SID 0x2800, mask 0x402)
+ * across the SMMU takeover, as 6.6 does. The 6.12 base has a one-cell
+ * "<3>" that the driver rejects (not (sid, mask) pairs): no SMR/context bank
+ * is preserved, the first DMA domains reuse the splash context bank under the
+ * live scanout, and the SoC hangs silently in first-stage init (rd5).
+ */
+&apps_smmu {
+	qcom,handoff-smrs = <0x2800 0x402>;
+};
+
 /* no PMR735B on ingres (cmd-db has no ldof*): SID 5 reads fail with -EIO */
 &{/soc/qcom,spmi@c42d000/qcom,pmr735b@5} {
 	status = "disabled";
