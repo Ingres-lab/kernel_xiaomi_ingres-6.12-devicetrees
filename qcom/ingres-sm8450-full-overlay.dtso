@@ -20,6 +20,8 @@
 
 #include "ingres-sm8450.dtsi"
 #include "ingres-wl2866d.dtsi"
+/* bring-up only: kernel console on the panel (remove after first boot) */
+#include "ingres-diag-simplefb.dtsi"
 #include "ingres66/display/display/waipio-sde.dtsi"
 #include "ingres66/display/display/ingres-sde-display-mtp.dtsi"
 /* MMRM (multimedia clock arbiter): msm_drm/camera/video register clients with it */
@@ -68,4 +70,19 @@
 /* kgsl takes the GPU chip id from DT first (no socinfo part info on waipio). A730 v2 = gen7_0_1 */
 &msm_gpu {
 	qcom,chipid = <0x07030001>;
+};
+
+/*
+ * 6.12 base marks the debug UART "qcom,geni-debug-uart", so GKI's built-in
+ * qcom_geni_serial takes it as ttyMSM0 console (chosen bootargs) and ignores
+ * ABL's msm_geni_serial.con_enabled=0. ingres has no debug UART: synchronous
+ * console writes hang first-stage init. 6.6 never registered this console.
+ */
+&qupv3_se7_2uart {
+	status = "disabled";
+};
+
+/* no PMR735B on ingres (cmd-db has no ldof*): SID 5 reads fail with -EIO */
+&{/soc/qcom,spmi@c42d000/qcom,pmr735b@5} {
+	status = "disabled";
 };

@@ -1,0 +1,16 @@
+/*
+ * ingres bring-up diagnostics: kernel console on the panel. ABL leaves the
+ * panel scanning out its splash buffer (cont_splash_region, 0xb8000000);
+ * simplefb + fbcon draw the kernel log into it (cmdline console=tty0).
+ */
+/ {
+	ingres_diag_fb: framebuffer@b8000000 {
+		compatible = "simple-framebuffer";
+		reg = <0x0 0xb8000000 0x0 0x2b00000>;
+		width = <1080>;
+		height = <2400>;
+		stride = <(1080 * 4)>;
+		format = "a8r8g8b8";
+		status = "okay";
+	};
+};
