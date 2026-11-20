@@ -46,6 +46,41 @@
 	qcom,msm-id = <457 0x10000>, <482 0x10000>, <457 0x20000>, <482 0x20000>, <552 0x10000>;
 	qcom,board-id = <0x10008 0>, <0x03010008 0x03>;
 	xiaomi,miboard-id = <0x4 0>;
+};
+
+/*
+ * The block above is the overlay's own root: ABL reads the match properties
+ * there, but ufdt never merges it into the live tree. Nodes for the base go
+ * into a fragment on "/".
+ */
+&{/} {
+	/*
+	 * First-stage init reads the AVB partition list from here (6.6 waipio.dtsi;
+	 * the 6.12 base has no /firmware/android). Without it init never creates
+	 * by-name links for vbmeta_a/boot_a, avb_slot_verify fails and /system is
+	 * not mounted (rd8: "Failed to mount required partitions early").
+	 */
+	firmware {
+		android {
+			compatible = "android,firmware";
+			vbmeta {
+				compatible = "android,vbmeta";
+				parts = "vbmeta,boot,system,vendor,dtbo,recovery";
+			};
+
+			fstab {
+				compatible = "android,fstab";
+				vendor {
+					compatible = "android,vendor";
+					dev = "/dev/block/platform/soc/1d84000.ufshc/by-name/vendor";
+					type = "ext4";
+					mnt_flags = "ro,barrier=1,discard";
+					fsmgr_flags = "wait,slotselect,avb";
+					status = "disabled";
+				};
+			};
+		};
+	};
 
 	/*
 	 * Upstream gcc-sm8450 (6.12) keeps the camera/display AHB clocks always on
