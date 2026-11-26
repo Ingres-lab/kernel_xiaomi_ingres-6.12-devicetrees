@@ -245,3 +245,18 @@
 	clocks = <&rpmhcc RPMH_RF_CLK3>;
 	clock-names = "ref3_clk";
 };
+
+/*
+ * The 6.12 waipio-qupv3.dtsi drops "ranges" from QUP1 and QUP2 (6.6 has it on all three):
+ * their serial engines get no MMIO resource (i2c-msm-geni: platform_get_resource() NULL ->
+ * silent -EINVAL; devices named "8c0000.qcom,qupv3_2_geni_se:i2c@880000"). Lost with them:
+ * the cs35l41 speaker amps (i2c@880000), so the sound card deferred forever, the audio
+ * HAL failed and the soundtrigger HAL blocked system_server at the boot animation (rd42).
+ */
+&qupv3_1 {
+	ranges;
+};
+
+&qupv3_2 {
+	ranges;
+};
