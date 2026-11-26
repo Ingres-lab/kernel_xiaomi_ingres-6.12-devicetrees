@@ -3350,7 +3350,9 @@
 			qcom,iommu-dma-addr-pool = <0x20000000 0x20000000>;
 			/* dataipa >= 6.8 reads its own window from this name (as pikachu) */
 			qcom,ipa-dma-addr-pool = <0x20000000 0x20000000>;
-			qcom,iommu-dma = "atomic";
+			/* 6.12: "atomic" = plain iommu-dma without the 6.6 window -> uC got a
+			 * dma-direct address and faulted; fastmap honours the window (as AP) */
+			qcom,iommu-dma = "fastmap";
 			dma-coherent;
 		};
 
