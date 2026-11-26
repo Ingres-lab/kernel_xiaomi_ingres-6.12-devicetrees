@@ -27,6 +27,8 @@
 #include "ingres66/display/display/ingres-sde-display-mtp.dtsi"
 /* MMRM (multimedia clock arbiter): msm_drm/camera/video register clients with it */
 #include "ingres66/mmrm/waipio-v2-mmrm.dtsi"
+#include "ingres66/graphics/waipio-gpu.dtsi"
+#include "ingres66/graphics/waipio-v2-gpu.dtsi"
 /* audio: sound card, adsp-loader, LPASS codecs */
 #include "ingres66/audio/waipio-audio.dtsi"
 #include "ingres66/audio/waipio-audio-mtp.dtsi"
@@ -105,6 +107,8 @@
 
 /* kgsl takes the GPU chip id from DT first (no socinfo part info on waipio). A730 v2 = gen7_0_1 */
 &msm_gpu {
+	/* A730 v2 (the ported 6.6 waipio-gpu.dtsi says gen7-0-0; 6.6 waipio-v2 overrides it) */
+	compatible = "qcom,adreno-gpu-gen7-0-1", "qcom,kgsl-3d0";
 	qcom,chipid = <0x07030001>;
 };
 
