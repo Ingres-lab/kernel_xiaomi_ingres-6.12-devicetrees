@@ -147,6 +147,22 @@
 	compatible = "qcom,msm-sps-v1_7-4k";
 };
 
+/*
+ * LLCC: the 6.12 llcc-qcom driver knows "qcom,sm8450-llcc" (not waipio-llcc)
+ * and maps one region per bank. The base keeps the old 2-region layout, the
+ * driver never probed, and SDE's system-cache lookup returned -EPROBE_DEFER:
+ * "catalog init failed" -> no DRM device -> composer crash loop (rd15).
+ * Same node as 6.6.
+ */
+&{/soc/cache-controller@19200000} {
+	compatible = "qcom,sm8450-llcc", "qcom,waipio-llcc", "qcom,llcc-v21";
+	reg = <0x19200000 0x80000>, <0x19600000 0x80000>,
+	      <0x19300000 0x80000>, <0x19700000 0x80000>,
+	      <0x19a00000 0x80000>;
+	reg-names = "llcc0_base", "llcc1_base", "llcc2_base", "llcc3_base",
+		    "llcc_broadcast_base";
+};
+
 &apps_smmu {
 	qcom,handoff-smrs = <0x2800 0x402>;
 };
