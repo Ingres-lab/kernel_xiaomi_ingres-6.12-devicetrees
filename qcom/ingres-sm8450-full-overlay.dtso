@@ -306,14 +306,3 @@
 &{/soc/display_panel_vci} {
 	regulator-always-on;
 };
-
-/*
- * Bring-up mitigation: disable display UIDLE (uidle len 0 -> catalog uidle_rev = 0).
- * A few seconds after boot_completed the first UIDLE plane update calls
- * pipe_hw->ops.setup_uidle_fill_scale[HWIO], which holds a heap pointer (corrupt or stale
- * sde_hw_pipe): kernel execute fault in _sde_plane_atomic_update, panic loop (rd44, rd45).
- * Root cause still to be found; costs a little display idle power.
- */
-&{/soc/qcom,mdss_mdp@ae00000} {
-	qcom,sde-uidle-size = <0>;
-};

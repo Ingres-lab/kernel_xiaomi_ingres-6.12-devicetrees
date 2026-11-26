@@ -189,7 +189,12 @@
 		qcom,sde-lm-noise-version = <0x00010000>;
 
 		qcom,sde-uidle-off = <0x80000>;
-		qcom,sde-uidle-size = <0x70>;
+		/*
+		 * ingres 6.12: UIDLE off (size 0 -> catalog uidle_rev = 0). With UIDLE the first
+		 * plane update after boot called pipe_hw->ops.setup_uidle_fill_scale[] holding a
+		 * heap pointer -> kernel execute fault in crtc_commit, panic loop (rd44/rd45).
+		 */
+		qcom,sde-uidle-size = <0x0>;
 
 		qcom,sde-vbif-off = <0>;
 		qcom,sde-vbif-size = <0x1040>;
