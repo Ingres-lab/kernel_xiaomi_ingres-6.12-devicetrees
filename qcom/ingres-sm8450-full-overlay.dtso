@@ -306,3 +306,15 @@
 &{/soc/display_panel_vci} {
 	regulator-always-on;
 };
+
+/*
+ * DisplayPort off for now. The 6.12 DP driver wants a separate PLL node via qcom,dp-pll
+ * ("qcom,dp-pll-5nm-v1"); the ported 6.6 DT embeds the PLL in dp_display, so DP init fails
+ * ("couldn't find dp-pll node", post-init -22). Its error path frees a device it had
+ * registered and leaves it on dpm_list (right after cooling_device28): every system
+ * suspend then panics in dpm_prepare (rd48, found with neo_dpmdump). TODO: 6.12 DP PLL
+ * node + clocks, and fix the leak in the DP/connector error path.
+ */
+&{/soc/qcom,dp_display@ae90000} {
+	status = "disabled";
+};
