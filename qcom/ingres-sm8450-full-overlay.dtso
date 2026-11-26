@@ -29,6 +29,7 @@
 #include "ingres66/mmrm/waipio-v2-mmrm.dtsi"
 #include "ingres66/graphics/waipio-gpu.dtsi"
 #include "ingres66/graphics/waipio-v2-gpu.dtsi"
+#include "ingres66/walt/waipio-walt.dtsi"
 /* audio: sound card, adsp-loader, LPASS codecs */
 #include "ingres66/audio/waipio-audio.dtsi"
 #include "ingres66/audio/waipio-audio-mtp.dtsi"
