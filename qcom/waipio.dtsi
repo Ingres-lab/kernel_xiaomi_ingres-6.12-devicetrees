@@ -310,9 +310,10 @@
 		reg = <0x0 0x80600000 0x0 0x40000>;
 	};
 
-	xbl_ramdump_mem: xbl_ramdump_region@80640000 {
+	/* ingres XBL (as the 6.6 waipio.dtsi) */
+	xbl_ramdump_mem: xbl_ramdump_region@a6b80000 {
 		no-map;
-		reg = <0x0 0x80640000 0x0 0x1c0000>;
+		reg = <0x0 0xa6b80000 0x0 0x280000>;
 	};
 
 	aop_image_mem: aop_image_region@80800000 {
@@ -368,9 +369,10 @@
 		reg = <0x0 0x85700000 0x0 0x700000>;
 	};
 
-	adsp_mem: adsp_region@85e00000 {
+	/* ingres TZ/firmware map (same as the 6.6 waipio.dtsi): PAS mem_setup rejects 0x85e00000 */
+	adsp_mem: adsp_region@9fd00000 {
 		no-map;
-		reg = <0x0 0x85e00000 0x0 0x2100000>;
+		reg = <0x0 0x9fd00000 0x0 0x3100000>;
 	};
 
 	kinfo_mem: debug_kinfo_region {
@@ -452,7 +454,7 @@
 
 	oem_vm_mem: oem_vm_region@bb000000 {
 		no-map;
-		reg = <0x0 0xbb000000 0x0 0x5000000>;
+		/* ingres (as 6.6): not reserved */ //reg = <0x0 0xbb000000 0x0 0x5000000>;
 	};
 
 	qheebsp_reserved_mem: qheebsp_reserved_region@e0000000 {
@@ -472,7 +474,7 @@
 
 	trust_ui_vm_mem: trust_ui_vm_region@e0b00000 {
 		no-map;
-		reg = <0x0 0xe0b00000 0x0 0x4af3000>;
+		/* ingres (as 6.6): not reserved */ //reg = <0x0 0xe0b00000 0x0 0x4af3000>;
 	};
 
 	trust_ui_vm_qrtr: trust_ui_vm_qrtr@e55f3000 {
