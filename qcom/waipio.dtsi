@@ -3326,6 +3326,8 @@
 			compatible = "qcom,ipa-smmu-ap-cb";
 			iommus = <&apps_smmu 0x5C0 0x0>;
 			qcom,iommu-dma-addr-pool = <0x20000000 0x20000000>;
+			/* dataipa >= 6.8 reads its own window from this name (as pikachu) */
+			qcom,ipa-dma-addr-pool = <0x20000000 0x20000000>;
 			qcom,additional-mapping =
 				/* modem tables in IMEM */
 				<0x146A8000 0x146A8000 0x2000>;
@@ -3346,6 +3348,8 @@
 			compatible = "qcom,ipa-smmu-uc-cb";
 			iommus = <&apps_smmu 0x5C2 0x0>;
 			qcom,iommu-dma-addr-pool = <0x20000000 0x20000000>;
+			/* dataipa >= 6.8 reads its own window from this name (as pikachu) */
+			qcom,ipa-dma-addr-pool = <0x20000000 0x20000000>;
 			qcom,iommu-dma = "atomic";
 			dma-coherent;
 		};
