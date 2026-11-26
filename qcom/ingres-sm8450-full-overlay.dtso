@@ -215,3 +215,16 @@
 		};
 	};
 };
+
+/*
+ * The vendor stack (qti_pmic_glink, qti_battery_charger, ucsi_qti_glink) binds to
+ * "qcom,qti-pmic-glink" only, as on 6.6; with the upstream compatible nothing probed,
+ * pmic_glink_rpmsg deferred forever: no charger, no UCSI, no USB role -> no UDC (rd36).
+ */
+&{/soc/qcom,pmic_glink} {
+	compatible = "qcom,qti-pmic-glink";
+};
+
+&{/soc/qcom,pmic_glink_log} {
+	compatible = "qcom,qti-pmic-glink";
+};
