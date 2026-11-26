@@ -290,3 +290,19 @@
 &{/soc/ipclite} {
 	compatible = "qcom,ipclite";
 };
+
+/*
+ * Panel supplies: 6.6 used qti-regulator-fixed, whose qcom,proxy-consumer-enable vote keeps
+ * them on until the panel driver takes over from the continuous splash. Upstream
+ * regulator-fixed ignores that property, so regulator late cleanup switched off
+ * display_panel_avdd / display_panel_vci 30 s after boot, cutting the panel under the
+ * running display: the next commit oopsed in _sde_plane_atomic_update -> panic loop (rd44).
+ * Keep them on (the panel itself still powers down via DSI).
+ */
+&{/soc/display_gpio_regulator@1} {
+	regulator-always-on;
+};
+
+&{/soc/display_panel_vci} {
+	regulator-always-on;
+};
