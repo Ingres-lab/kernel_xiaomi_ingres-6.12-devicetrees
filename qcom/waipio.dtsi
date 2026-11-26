@@ -3331,7 +3331,8 @@
 				<0x146A8000 0x146A8000 0x2000>;
 			qcom,iommu-dma = "fastmap";
 			dma-coherent;
-			qcom,ipa-q6-smem-size = <45056>;
+			/* ingres modem FW allocates SMEM_IPA_FILTER_TABLE at 36 KB (as on 6.6) */
+			qcom,ipa-q6-smem-size = <36864>;
 		};
 
 		ipa_smmu_wlan: ipa_smmu_wlan {
