@@ -14,6 +14,7 @@
  * driver with the Xiaomi changes; its waipio SDE/panel DT also comes from 6.6
  * (Qualcomm ships no 6.12 waipio display DT).
  */
+#include <dt-bindings/clock/qcom,rpmh.h>
 #include <dt-bindings/clock/qcom,sm8450-camcc.h>
 #include <dt-bindings/clock/qcom,sm8450-videocc.h>
 #include <dt-bindings/clock/qcom,sm8450-dispcc.h>
@@ -227,4 +228,16 @@
 
 &{/soc/qcom,pmic_glink_log} {
 	compatible = "qcom,qti-pmic-glink";
+};
+
+/*
+ * QCA6490 Bluetooth power node: the 6.12 waipio base leaves it without a compatible
+ * (as on 6.6, the board adds it). Without it bt_power never probes, btfmslim defers
+ * forever and so does the sound card that links it: no ALSA card, pal_init fails,
+ * the soundtrigger HAL blocks system_server (rd39).
+ */
+&bluetooth {
+	compatible = "qcom,qca6490";
+	clocks = <&rpmhcc RPMH_RF_CLK3>;
+	clock-names = "ref3_clk";
 };
