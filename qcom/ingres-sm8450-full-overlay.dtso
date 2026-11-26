@@ -284,3 +284,9 @@
 &{/soc/qcom,cpufreq-hw} {
 	compatible = "qcom,cpufreq-epss-pdmem";
 };
+
+/* IPC-lite (synx / hardware fences): the 6.12 base node has no compatible, so only its
+ * rpmsg side probed; 6.6 has "qcom,ipclite". */
+&{/soc/ipclite} {
+	compatible = "qcom,ipclite";
+};
