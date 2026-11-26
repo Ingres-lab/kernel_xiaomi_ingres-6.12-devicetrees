@@ -261,3 +261,26 @@
 &qupv3_2 {
 	ranges;
 };
+
+/*
+ * I2C bus numbers as on 6.6. The waipio machine driver names the speaker codecs by bus
+ * ("cs35l41.2-0040" ... "cs35l41.2-0043"); 6.12 has no i2c aliases, the bus became i2c-3,
+ * the components were "cs35l41.3-004x" and the sound card deferred forever (rd43).
+ */
+&{/aliases} {
+	i2c0 = "/soc/qcom,qupv3_0_geni_se@9c0000/i2c@994000";
+	i2c1 = "/soc/qcom,qupv3_1_geni_se@ac0000/i2c@a84000";
+	i2c2 = "/soc/qcom,qupv3_2_geni_se@8c0000/i2c@880000";
+	i2c3 = "/soc/qcom,qupv3_2_geni_se@8c0000/i2c@884000";
+	i2c4 = "/soc/qcom,qupv3_2_geni_se@8c0000/i2c@890000";
+};
+
+/*
+ * cpufreq: the vendor qcom-cpufreq-hw matches "qcom,cpufreq-epss-pdmem" (6.6), not the
+ * 6.12 base's "qcom,cpufreq-hw-epss": nothing bound, no cpufreq policies (CPUs stuck at
+ * the boot clock), no thermal cdev, and WALT never initialised (no /proc/sys/walt) (rd43).
+ * The reg already carries the three PDMEM words (0x17d098x4).
+ */
+&{/soc/qcom,cpufreq-hw} {
+	compatible = "qcom,cpufreq-epss-pdmem";
+};
