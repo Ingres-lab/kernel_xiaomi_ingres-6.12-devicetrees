@@ -21,24 +21,8 @@
 	/delete-node/ pon_pbs@800;
 	/delete-node/ pon_hlos@1300;
 
-	pon_hlos@1300 {
-		compatible = "qcom,pm8998-pon";
-		reg = <0x1300>, <0x800>;
-		reg-names = "pon_hlos", "pon_pbs";
-		qcom,log-kpd-event;
-
-		pwrkey {
-			compatible = "qcom,pmk8350-pwrkey";
-			interrupts = <0x0 0x13 0x7 IRQ_TYPE_EDGE_BOTH>;
-			linux,code = <KEY_POWER>;
-		};
-
-		resin {
-			compatible = "qcom,pmk8350-resin";
-			interrupts = <0x0 0x13 0x6 IRQ_TYPE_EDGE_BOTH>;
-			linux,code = <KEY_VOLUMEDOWN>;
-		};
-	};
+	/* 6.12 pmk8350.dtsi already has pmk8350_pon: pon@1300 (qcom,pmk8350-pon);
+	 * the 6.6-style pon_hlos@1300 duplicate fought it for the pwrkey/resin IRQs */
 };
 
 &pm8350_gpios {
@@ -300,7 +284,7 @@
 
 &thermal_zones {
 	skin-msm-therm {
-		thermal-sensors = <&pmk8350_adc_tm PM8350_ADC7_AMUX_THM1_100K_PU>;
+		thermal-sensors = <&pmk8350_adc_tm 0>;
 		trips {
 			active-config0 {
 				temperature = <125000>;
@@ -317,7 +301,7 @@
 	};
 
 	camera-therm {
-		thermal-sensors = <&pmk8350_adc_tm PM8350_ADC7_AMUX_THM2_100K_PU>;
+		thermal-sensors = <&pmk8350_adc_tm 1>;
 		trips {
 			active-config0 {
 				temperature = <125000>;
@@ -334,7 +318,7 @@
 	};
 
 	hot-pock-therm {
-		thermal-sensors = <&pmk8350_adc_tm PM8350_ADC7_AMUX_THM3_100K_PU>;
+		thermal-sensors = <&pmk8350_adc_tm 2>;
 		trips {
 			active-config0 {
 				temperature = <125000>;
@@ -351,7 +335,7 @@
 	};
 
 	rear-cam-therm {
-		thermal-sensors = <&pmk8350_adc_tm PM8350_ADC7_AMUX_THM4_100K_PU>;
+		thermal-sensors = <&pmk8350_adc_tm 3>;
 		trips {
 			active-config0 {
 				temperature = <125000>;
@@ -368,7 +352,7 @@
 	};
 
 	tof-therm {
-		thermal-sensors = <&pmk8350_adc_tm PM8350_ADC7_AMUX_THM5_100K_PU>;
+		thermal-sensors = <&pmk8350_adc_tm 4>;
 		trips {
 			active-config0 {
 				temperature = <125000>;
