@@ -91,7 +91,7 @@
 			<&gcc GCC_AGGRE_NOC_PCIE_0_AXI_CLK>,
 			<&gcc GCC_AGGRE_NOC_PCIE_1_AXI_CLK>,
 			<&gcc GCC_PCIE_0_PIPE_CLK_SRC>,
-			<&gcc PCIE_0_PIPE_CLK>;
+			<&pcie_0_pipe_clk>; /* ext src: gcc-sm8450 has no PCIE_0_PIPE_CLK entry */
 		clock-names = "pcie_0_pipe_clk", "pcie_0_ref_clk_src",
 				"pcie_0_aux_clk", "pcie_0_cfg_ahb_clk",
 				"pcie_0_mstr_axi_clk", "pcie_0_slv_axi_clk",
@@ -359,7 +359,7 @@
 			<&gcc GCC_DDRSS_PCIE_SF_TBU_CLK>,
 			<&gcc GCC_AGGRE_NOC_PCIE_1_AXI_CLK>,
 			<&gcc GCC_PCIE_1_PIPE_CLK_SRC>,
-			<&gcc PCIE_1_PIPE_CLK>,
+			<&pcie_1_pipe_clk>, /* ext src: gcc-sm8450 has no PCIE_1_PIPE_CLK entry */
 			<&gcc GCC_PCIE_1_PHY_AUX_CLK>,
 			<&gcc GCC_PCIE_1_PHY_AUX_CLK_SRC>,
 			<&gcc PCIE_1_PHY_AUX_CLK>;
@@ -676,7 +676,7 @@
 			<&gcc GCC_PCIE_1_PHY_RCHNG_CLK>,
 			<&gcc GCC_PCIE_1_PHY_AUX_CLK>,
 			<&gcc GCC_PCIE_1_PIPE_CLK_SRC>,
-			<&gcc PCIE_1_PIPE_CLK>,
+			<&pcie_1_pipe_clk>, /* ext src: gcc-sm8450 has no PCIE_1_PIPE_CLK entry */
 			<&rpmhcc RPMH_CXO_CLK>;
 
 		clock-names = "pcie_pipe_clk", "pcie_cfg_ahb_clk",
