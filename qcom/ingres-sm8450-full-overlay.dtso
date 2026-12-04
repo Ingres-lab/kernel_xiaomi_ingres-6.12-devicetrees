@@ -22,11 +22,12 @@
 #include "ingres-sm8450.dtsi"
 #include "ingres-wl2866d.dtsi"
 /* bring-up only: kernel console on the panel (remove after first boot) */
-#include "ingres-diag-simplefb.dtsi"
+/* ingres-diag-simplefb.dtsi was a bring-up console; msm_drm owns the splash now */
 #include "ingres66/display/display/waipio-sde.dtsi"
 #include "ingres66/display/display/ingres-sde-display-mtp.dtsi"
 /* MMRM (multimedia clock arbiter): msm_drm/camera/video register clients with it */
-#include "ingres66/mmrm/waipio-v2-mmrm.dtsi"
+/* 6.12 mmrm needs the 6.12 table (mmrm-peak-threshold, 8 rail corners) */
+#include "mmrm/waipio/waipio-v2-mmrm.dtsi"
 #include "ingres66/graphics/waipio-gpu.dtsi"
 #include "ingres66/graphics/waipio-v2-gpu.dtsi"
 #include "ingres66/walt/waipio-walt.dtsi"

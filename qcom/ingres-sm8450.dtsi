@@ -972,8 +972,8 @@
 	qcom,drv-name = "lpass";
 };
 
-/* pmr735b (SID 7) is new in the 6.12 waipio PMIC overlay; 6.6 never monitored
- * its temp alarm and there is no thermal zone for it (-ENOENT at probe) */
+/* pmr735b is new in the 6.12 waipio PMIC overlay but not on this board (no SPMI
+ * slave for it); keep its temp alarm off */
 &pmr735b_tz {
 	status = "disabled";
 };
@@ -983,4 +983,52 @@
 	/delete-node/ conn-therm;
 	/delete-node/ wlc-therm;
 	/delete-node/ xo-therm;
+};
+
+/* PM8450 (SID 7) temp alarm: the 6.12 driver needs a zone (-ENODEV without one) */
+&thermal_zones {
+	pm8450_tz {
+		polling-delay-passive = <100>;
+		thermal-sensors = <&pm8450_temp_alarm>;
+
+		trips {
+			trip0 {
+				temperature = <95000>;
+				hysteresis = <0>;
+				type = "passive";
+			};
+
+			trip1 {
+				temperature = <115000>;
+				hysteresis = <0>;
+				type = "critical";
+			};
+
+			trip2 {
+				temperature = <145000>;
+				hysteresis = <0>;
+				type = "critical";
+			};
+		};
+	};
+};
+
+/* reference-board RTC6226 FM radio node (no compatible -> "modalias failure"); no FM radio on ingres */
+&qupv3_se5_i2c {
+	/* overlays cannot delete base nodes: disable it */
+	nq@64 {
+		status = "disabled";
+	};
+};
+
+/* no wireless charging coil on ingres: no "wireless" psy / thermal zone (-ENODATA reads) */
+&battery_charger {
+	qcom,wireless-charging-not-supported;
+};
+
+/* WLAN thermal mitigation: cnss registers its APPS cooling device (id 1) on this node */
+&wlan {
+	cnss_cdev_apss: qcom,cnss_cdev1 {
+		#cooling-cells = <2>;
+	};
 };
