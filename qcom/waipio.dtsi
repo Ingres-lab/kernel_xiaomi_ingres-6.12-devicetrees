@@ -2755,6 +2755,8 @@
 
 	qcom,mem-buf-msgq {
 		compatible = "qcom,mem-buf-msgq";
+		/* no Gunyah guest VMs on ingres; the 6.12 driver needs qcom,msgq-names */
+		status = "disabled";
 	};
 
 	qcom_ramoops {
