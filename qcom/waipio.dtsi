@@ -51,7 +51,8 @@
 		ranges = <0x0 0x0 0x0 0x17D09400 0x0 0x400>;
 
 		cpu_scp_lpri: scp-shmem@0 {
-			compatible = "arm,scp-shmem";
+			/* 6.12 SCMI shmem setup only accepts arm,scmi-shmem (else -ENXIO) */
+			compatible = "arm,scmi-shmem", "arm,scp-shmem";
 			reg = <0x0 0x0 0x0 0x400>;
 		};
 	};
