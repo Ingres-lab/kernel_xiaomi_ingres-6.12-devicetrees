@@ -3162,11 +3162,12 @@
 		mboxes = <&qmp_aop 0>;
 		qcom,vreg_ipa="s3e";
 		qcom,xo-clk-gpio = <&tlmm 204 0>;
+		use-nv-mac;
 
 		vdd-wlan-aon-supply = <&S2E>;
-		qcom,vdd-wlan-aon-config = <1012000 1012000 0 0 1>;
+		qcom,vdd-wlan-aon-config = <1012000 1012000 0 0 0>;
 		vdd-wlan-dig-supply = <&S11B>;
-		qcom,vdd-wlan-dig-config = <966000 966000 0 0 1>;
+		qcom,vdd-wlan-dig-config = <966000 966000 0 0 0>;
 		vdd-wlan-io-supply = <&S10B>;
 		qcom,vdd-wlan-io-config = <1800000 1800000 0 0 1>;
 		vdd-wlan-rfa1-supply = <&S1C>;
@@ -3175,6 +3176,10 @@
 		qcom,vdd-wlan-rfa2-config = <1350000 1350000 0 0 1>;
 		wlan-ant-switch-supply = <&L7E>;
 		qcom,wlan-ant-switch-config = <2800000 2800000 0 0 1>;
+
+		/* QCA6490 XO: without it the PCIe0 link never trains (6.6 has it) */
+		clocks = <&rpmhcc RPMH_RF_CLK3>;
+		clock-names = "rf_clk";
 
 		interconnects =
 		<&pcie_noc MASTER_PCIE_0 &pcie_noc SLAVE_ANOC_PCIE_GEM_NOC>,
