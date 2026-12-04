@@ -18,6 +18,9 @@
 		reg-names = "parf", "phy", "dm_core", "elbi", "iatu", "conf";
 
 		cell-index = <0>;
+		/* RC + one endpoint: without it pci-msm maps a CFG1 iATU window for
+		 * buses 2-255 at dm_core + 2M, right over the memory BARs */
+		bus-range = <0x00 0x01>;
 		linux,pci-domain = <0>;
 
 		#address-cells = <3>;
@@ -285,6 +288,9 @@
 		reg-names = "parf", "phy", "dm_core", "elbi", "iatu", "conf";
 
 		cell-index = <1>;
+		/* RC + one endpoint: without it pci-msm maps a CFG1 iATU window for
+		 * buses 2-255 at dm_core + 2M, right over the memory BARs */
+		bus-range = <0x00 0x01>;
 		linux,pci-domain = <1>;
 
 		#address-cells = <3>;
