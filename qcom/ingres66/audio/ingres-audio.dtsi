@@ -8,12 +8,12 @@
 	qcom,mi2s-audio-intf = <0>;
 	qcom,auxpcm-audio-intf = <0>;
 	fsa4480-i2c-handle = <&dio4480>;
+	/* no WSA883x on ingres: listing them made the card wait on codecs that
+	 * never probe (18 machine-probe retries, wsa883x deferred forever) */
 	asoc-codec = <&stub_codec>, <&lpass_cdc>,
-			<&wcd938x_codec>, <&swr_haptics>,
-			<&wsa883x_0221>, <&wsa883x_0222>;
+			<&wcd938x_codec>, <&swr_haptics>;
 	asoc-codec-names = "msm-stub-codec.1", "lpass-cdc",
-			"wcd938x_codec", "swr-haptics",
-			"wsa-codec1", "wsa-codec2";
+			"wcd938x_codec", "swr-haptics";
 	/* stock routing: no swr-haptics (HAP_IN) or WSA speaker routes; 6.6 fails card bind on a bad route */
 	qcom,audio-routing =
 		"AMIC1", "Analog Mic1",
@@ -129,5 +129,14 @@
 };
 
 &wsa2_spkr_en2 {
+	status = "disabled";
+};
+
+/* the reference-board WSA883x amps are not fitted on ingres */
+&wsa883x_0221 {
+	status = "disabled";
+};
+
+&wsa883x_0222 {
 	status = "disabled";
 };
